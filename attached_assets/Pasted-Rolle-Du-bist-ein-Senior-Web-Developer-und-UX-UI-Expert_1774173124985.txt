@@ -1,0 +1,29 @@
+Rolle: Du bist ein Senior Web-Developer und UX/UI-Experte für mobile E-Commerce-Lösungen.
+​Aufgabe: Erstelle einen Mobile-First E-Commerce One-Pager für das Schul-Fundraising-Projekt "BerryFund". Die Seite besteht aus genau zwei Bereichen: Einem Pitch-Bereich (Landingpage) und einem nahtlosen Checkout-Bereich (Kasse) auf derselben Seite oder als Pop-up-Modal.
+​Design-Vorgaben:
+​Layout: 100% Mobile-First optimiert. Keine verschachtelten Menüs.
+​Farbpalette: Weißer Hintergrund, Akzente in frischem Erdbeer-Rot (#D32F2F) und Vertrauens-Grün (#388E3C).
+​Schriftart: Modern, serifenlos, gut lesbar (z.B. Poppins oder Roboto).
+​Sticky Button: Am unteren Bildschirmrand soll immer ein roter Button fixiert sein: "🍓 Jetzt Erdbeeren sichern", der zum Checkout scrollt.
+​Sektion 1: Die Landingpage (Der Pitch)
+​Hero-Header: Ein sauberes Bild von frischen Erdbeeren.
+​Headline: "Frische Erdbeeren für die Schulkasse!"
+​Subheadline: "Bestelle jetzt für dein Kind. Von jeder 5€-Schale gehen 2,20€ direkt an den Förderverein eurer Schule."
+​How-it-works (3 Icons): >   1. Schule & Kind eintragen.
+2. Online bezahlen.
+3. Kind holt die Erdbeeren am Freitag am Schulhof ab.
+​Sektion 2: Der Checkout (Die Kasse) - STRIKTE REGELN:
+​Produkt: 1 Schale Erdbeeren (5,00 €). Ein Plus/Minus-Button, um die Anzahl (1, 2, 3...) zu erhöhen.
+​Formular-Felder (EXTREM WICHTIG): Es dürfen KEINE Felder für Rechnungs- oder Lieferadresse (Straße, PLZ, Stadt) generiert werden. Die Lieferung erfolgt zentral.
+​Generiere stattdessen ZWINGEND diese 4 Custom-Pflichtfelder:
+​"Schule auswählen" (Dropdown-Menü mit Platzhaltern wie "Rotteck-Gymnasium", "Berthold-Gymnasium").
+​"Klasse" (Textfeld, z.B. "5b").
+​"Vor- und Nachname des Kindes" (Textfeld, wichtig für die Abholliste).
+​"Deine E-Mail-Adresse" (Textfeld, für die Zusendung des Abhol-Tickets).
+​Sektion 3: Bezahlung & Footer
+​Zahlungsmethoden visuell darstellen: Icons für Apple Pay, Google Pay, PayPal und Kreditkarte hinzufügen (Integration via Stripe/PayPal Checkout API vorbereiten).
+​Footer: Links für Impressum, Datenschutz und AGB.
+​Ausgabe: Generiere den vollständigen HTML/CSS/JS-Code (oder die entsprechende Plattform-Struktur) für diesen One-Pager. Achte auf ein extrem sauberes, modernes UI (User Interface) mit abgerundeten Ecken und leichten Schatten für Formularfelder.
+​Warum dieser Prompt so mächtig ist:
+​Die "Sticky Button"-Regel: Egal wo die Eltern auf dem Handy hinscrollen, der Kauf-Button bleibt immer unten im Daumenbereich sichtbar. Das steigert die Käufe enorm.
+​Die Adress-Sperre: Wenn du einem normalen Shop-System nicht explizit verbietest, nach der Postleitzahl und Straße zu fragen, tut es das automatisch. Dieser Prompt zwingt die KI, die nervigen Felder durch deine wichtigen Schul-Felder zu ersetzen.
