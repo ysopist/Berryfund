@@ -93,6 +93,10 @@ function App() {
         <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 max-w-xs w-full mb-3 text-left">
           <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Bestellübersicht</p>
           <div className="flex justify-between text-sm text-gray-700 mb-1">
+            <span>Preis pro Schale</span>
+            <span>5,50&nbsp;€</span>
+          </div>
+          <div className="flex justify-between text-sm text-gray-700 mb-1">
             <span>{quantity}× Schale Erdbeeren (500g)</span>
             <span>{totalPrice}&nbsp;€</span>
           </div>
