@@ -9,7 +9,7 @@ const SCHOOLS = [
   "Andere Schule",
 ];
 
-const PRICE_PER_BOX = 5.0;
+const PRICE_PER_BOX = 5.5;
 const DONATION_PER_BOX = 2.2;
 
 function App() {
@@ -20,8 +20,21 @@ function App() {
   const [grade, setGrade] = useState("");
   const [childName, setChildName] = useState("");
   const [email, setEmail] = useState("");
+  const [pickupDate, setPickupDate] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const tomorrowISO = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().split("T")[0];
+  })();
+
+  const formatDate = (iso: string) => {
+    if (!iso) return "";
+    const [y, m, day] = iso.split("-");
+    return `${day}.${m}.${y}`;
+  };
 
   const scrollToCheckout = () => {
     checkoutRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -34,6 +47,7 @@ function App() {
     if (!childName.trim()) e.childName = "Bitte trage den Namen des Kindes ein.";
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       e.email = "Bitte gib eine gültige E-Mail-Adresse ein.";
+    if (!pickupDate) e.pickupDate = "Bitte wähle einen Abholtag aus.";
     return e;
   };
 
@@ -61,8 +75,11 @@ function App() {
         <p className="text-gray-600 mb-2">
           Wir haben deine Bestellung für <strong>{childName}</strong> erhalten.
         </p>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-2">
           Ein Abholticket wird an <strong>{email}</strong> geschickt.
+        </p>
+        <p className="text-gray-600 mb-6">
+          Dein Abholtag: <strong>{formatDate(pickupDate)}</strong>
         </p>
         <div className="bg-green-50 border border-green-200 rounded-2xl p-4 max-w-xs w-full">
           <p className="text-green-700 text-sm font-medium">
@@ -70,7 +87,7 @@ function App() {
           </p>
         </div>
         <p className="mt-6 text-sm text-gray-400">
-          Abholung jeden Freitag auf dem Schulhof.
+          Bitte bring dein Ticket am Abholtag zum Schulhof mit.
         </p>
       </div>
     );
@@ -98,7 +115,7 @@ function App() {
       <div className="px-5 py-5 bg-white">
         <p className="text-gray-600 text-base leading-relaxed">
           Bestelle jetzt für dein Kind. Von jeder{" "}
-          <span className="font-semibold text-berry">5&nbsp;€-Schale</span>{" "}
+          <span className="font-semibold text-berry">5,50&nbsp;€-Schale</span>{" "}
           gehen{" "}
           <span className="font-semibold text-trust-green">2,20&nbsp;€</span>{" "}
           direkt an den Förderverein eurer Schule.
@@ -112,7 +129,7 @@ function App() {
           {[
             { icon: "🏫", step: "1", text: "Schule & Kind eintragen" },
             { icon: "💳", step: "2", text: "Online bezahlen" },
-            { icon: "🛍️", step: "3", text: "Kind holt die Erdbeeren am Freitag am Schulhof ab" },
+            { icon: "🛍️", step: "3", text: "Kind holt die Erdbeeren am gewählten Abholtag am Schulhof ab" },
           ].map((item) => (
             <div key={item.step} className="flex items-start gap-4">
               <div className="flex-shrink-0 w-10 h-10 rounded-full bg-berry/10 flex items-center justify-center text-xl">
@@ -145,7 +162,7 @@ function App() {
               <p className="font-semibold text-gray-900 text-sm">1 Schale Erdbeeren (500g)</p>
               <p className="text-xs text-gray-500">inkl. 2,20&nbsp;€ für den Förderverein</p>
             </div>
-            <p className="font-bold text-berry text-lg">5,00&nbsp;€</p>
+            <p className="font-bold text-berry text-lg">5,50&nbsp;€</p>
           </div>
 
           {/* Quantity */}
@@ -254,6 +271,26 @@ function App() {
             {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
             <p className="text-xs text-gray-400 mt-1">
               Wir senden dir das Abholticket per E-Mail.
+            </p>
+          </div>
+
+          {/* Pickup date */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+              Gewünschter Abholtag <span className="text-berry">*</span>
+            </label>
+            <input
+              type="date"
+              min={tomorrowISO}
+              value={pickupDate}
+              onChange={(e) => setPickupDate(e.target.value)}
+              className={`w-full rounded-xl border px-4 py-3 text-sm shadow-sm outline-none focus:ring-2 focus:ring-berry/30 transition-all ${
+                errors.pickupDate ? "border-red-400" : "border-gray-300"
+              }`}
+            />
+            {errors.pickupDate && <p className="text-red-500 text-xs mt-1">{errors.pickupDate}</p>}
+            <p className="text-xs text-gray-400 mt-1">
+              Abholung täglich möglich — wähle deinen Wunschtag.
             </p>
           </div>
 
