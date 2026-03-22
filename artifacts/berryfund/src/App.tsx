@@ -1,4 +1,6 @@
 import { useState, useRef } from "react";
+import logoColor from "@/assets/logo-1.png";
+import logoWhite from "@/assets/logo-2.png";
 
 const SCHOOLS = [
   "Rotteck-Gymnasium",
@@ -129,6 +131,9 @@ function App() {
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/50" />
+        <div className="absolute top-0 left-0 right-0 p-4">
+          <img src={logoWhite} alt="BerryFund" className="h-8 drop-shadow-md" />
+        </div>
         <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
           <h1 className="text-2xl font-extrabold leading-tight drop-shadow-lg">
             Frische Erdbeeren<br />für die Schulkasse! 🍓
@@ -356,7 +361,9 @@ function App() {
 
       {/* ── FOOTER ── */}
       <footer className="bg-gray-50 border-t border-gray-200 px-5 py-6 pb-28 text-center">
-        <p className="text-xs font-bold text-gray-500 mb-2">🍓 BerryFund</p>
+        <div className="flex justify-center mb-3">
+          <img src={logoColor} alt="BerryFund" className="h-7" />
+        </div>
         <p className="text-xs text-gray-400 mb-3">
           Ein Projekt von Eltern für Eltern — für eine bessere Schulkasse.
         </p>
