@@ -27,7 +27,10 @@ function App() {
   const tomorrowISO = (() => {
     const d = new Date();
     d.setDate(d.getDate() + 1);
-    return d.toISOString().split("T")[0];
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
   })();
 
   const formatDate = (iso: string) => {
@@ -47,7 +50,11 @@ function App() {
     if (!childName.trim()) e.childName = "Bitte trage den Namen des Kindes ein.";
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       e.email = "Bitte gib eine gültige E-Mail-Adresse ein.";
-    if (!pickupDate) e.pickupDate = "Bitte wähle einen Abholtag aus.";
+    if (!pickupDate) {
+      e.pickupDate = "Bitte wähle einen Abholtag aus.";
+    } else if (pickupDate < tomorrowISO) {
+      e.pickupDate = "Der Abholtag muss mindestens morgen sein.";
+    }
     return e;
   };
 
@@ -78,12 +85,26 @@ function App() {
         <p className="text-gray-600 mb-2">
           Ein Abholticket wird an <strong>{email}</strong> geschickt.
         </p>
-        <p className="text-gray-600 mb-6">
+        <p className="text-gray-600 mb-5">
           Dein Abholtag: <strong>{formatDate(pickupDate)}</strong>
         </p>
+
+        {/* Order summary */}
+        <div className="bg-gray-50 border border-gray-200 rounded-2xl p-4 max-w-xs w-full mb-3 text-left">
+          <p className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Bestellübersicht</p>
+          <div className="flex justify-between text-sm text-gray-700 mb-1">
+            <span>{quantity}× Schale Erdbeeren (500g)</span>
+            <span>{totalPrice}&nbsp;€</span>
+          </div>
+          <div className="flex justify-between text-sm font-bold text-gray-900 pt-2 border-t border-gray-200">
+            <span>Gesamt</span>
+            <span>{totalPrice}&nbsp;€</span>
+          </div>
+        </div>
+
         <div className="bg-green-50 border border-green-200 rounded-2xl p-4 max-w-xs w-full">
           <p className="text-green-700 text-sm font-medium">
-            🎉 Du hast <strong>{totalDonation} €</strong> für den Schulförderverein gespendet!
+            🎉 Du hast <strong>{totalDonation}&nbsp;€</strong> für den Schulförderverein gespendet!
           </p>
         </div>
         <p className="mt-6 text-sm text-gray-400">
