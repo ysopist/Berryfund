@@ -364,8 +364,11 @@ function App() {
         <div className="flex justify-center mb-3">
           <img src={logoColor} alt="BerryFund" className="h-7" />
         </div>
+        <p className="text-xs font-medium text-gray-500 mb-0.5">
+          Gesund Genießen, Schule Finanzieren.
+        </p>
         <p className="text-xs text-gray-400 mb-3">
-          Ein Projekt von Eltern für Eltern — für eine bessere Schulkasse.
+          Freiburg im Breisgau
         </p>
         <div className="flex justify-center gap-4 text-xs text-gray-400">
           <a href="#" className="hover:text-berry transition-colors">Impressum</a>
