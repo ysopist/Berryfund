@@ -8,3 +8,37 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface CreateOrderRequest {
+  school: string;
+  grade: string;
+  childName: string;
+  email: string;
+  pickupDate: string;
+  /** @minimum 1 */
+  quantity: number;
+  totalPrice: number;
+}
+
+export interface Order {
+  id: number;
+  school: string;
+  grade: string;
+  childName: string;
+  email: string;
+  pickupDate: string;
+  quantity: number;
+  totalPrice: string;
+  createdAt: string;
+}
+
+export type ListOrdersParams = {
+  /**
+   * Nach Schule filtern
+   */
+  school?: string;
+  /**
+   * Nach Abholtag filtern
+   */
+  pickupDate?: string;
+};

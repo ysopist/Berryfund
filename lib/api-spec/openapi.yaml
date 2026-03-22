@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: orders
+    description: Bestellungen
 paths:
   /healthz:
     get:
@@ -24,6 +26,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /orders:
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Neue Bestellung erstellen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderRequest"
+      responses:
+        "201":
+          description: Bestellung erfolgreich erstellt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Ungültige Eingabedaten
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: Alle Bestellungen abrufen
+      parameters:
+        - name: school
+          in: query
+          schema:
+            type: string
+          description: Nach Schule filtern
+        - name: pickupDate
+          in: query
+          schema:
+            type: string
+            format: date
+          description: Nach Abholtag filtern
+      responses:
+        "200":
+          description: Liste aller Bestellungen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +80,64 @@ components:
           type: string
       required:
         - status
-
+    CreateOrderRequest:
+      type: object
+      properties:
+        school:
+          type: string
+        grade:
+          type: string
+        childName:
+          type: string
+        email:
+          type: string
+          format: email
+        pickupDate:
+          type: string
+          format: date
+        quantity:
+          type: integer
+          minimum: 1
+        totalPrice:
+          type: number
+      required:
+        - school
+        - grade
+        - childName
+        - email
+        - pickupDate
+        - quantity
+        - totalPrice
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+        school:
+          type: string
+        grade:
+          type: string
+        childName:
+          type: string
+        email:
+          type: string
+        pickupDate:
+          type: string
+          format: date
+        quantity:
+          type: integer
+        totalPrice:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - school
+        - grade
+        - childName
+        - email
+        - pickupDate
+        - quantity
+        - totalPrice
+        - createdAt

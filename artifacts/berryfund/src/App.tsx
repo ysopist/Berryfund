@@ -1,6 +1,8 @@
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { useState, useRef } from "react";
 import logoColor from "@/assets/logo-1.png";
 import logoWhite from "@/assets/logo-2.png";
+import AdminPage from "@/pages/admin";
 
 const SCHOOLS = [
   "Rotteck-Gymnasium",
@@ -14,7 +16,7 @@ const SCHOOLS = [
 const PRICE_PER_BOX = 5.5;
 const DONATION_PER_BOX = 2.2;
 
-function App() {
+function HomePage() {
   const checkoutRef = useRef<HTMLDivElement>(null);
 
   const [quantity, setQuantity] = useState(1);
@@ -24,6 +26,8 @@ function App() {
   const [email, setEmail] = useState("");
   const [pickupDate, setPickupDate] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const tomorrowISO = (() => {
@@ -60,7 +64,7 @@ function App() {
     return e;
   };
 
-  const handleOrder = (e: React.FormEvent) => {
+  const handleOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length > 0) {
@@ -68,7 +72,30 @@ function App() {
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSaving(true);
+    setSaveError("");
+    try {
+      const apiBase = import.meta.env.BASE_URL.replace(/\/$/, "");
+      const res = await fetch(`${apiBase}/api/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          school,
+          grade,
+          childName,
+          email,
+          pickupDate,
+          quantity,
+          totalPrice: parseFloat((quantity * PRICE_PER_BOX).toFixed(2)),
+        }),
+      });
+      if (!res.ok) throw new Error("Serverfehler");
+      setSubmitted(true);
+    } catch {
+      setSaveError("Bestellung konnte nicht gespeichert werden. Bitte versuche es erneut.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const totalPrice = (quantity * PRICE_PER_BOX).toFixed(2);
@@ -349,12 +376,17 @@ function App() {
             </p>
           </div>
 
+          {saveError && (
+            <p className="text-red-500 text-sm text-center bg-red-50 rounded-xl px-4 py-3">{saveError}</p>
+          )}
+
           {/* Submit button (in-form, above sticky) */}
           <button
             type="submit"
-            className="w-full bg-berry text-white font-bold text-base py-4 rounded-2xl shadow-md active:bg-berry/90 transition-colors mt-2"
+            disabled={saving}
+            className="w-full bg-berry text-white font-bold text-base py-4 rounded-2xl shadow-md active:bg-berry/90 transition-colors mt-2 disabled:opacity-60"
           >
-            🍓 Jetzt für {totalPrice}&nbsp;€ bestellen
+            {saving ? "Bestellung wird gespeichert…" : `🍓 Jetzt für ${totalPrice}\u00a0€ bestellen`}
           </button>
         </form>
       </div>
@@ -390,6 +422,17 @@ function App() {
       </div>
 
     </div>
+  );
+}
+
+function App() {
+  return (
+    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <Switch>
+        <Route path="/admin" component={AdminPage} />
+        <Route component={HomePage} />
+      </Switch>
+    </WouterRouter>
   );
 }
 

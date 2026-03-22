@@ -14,3 +14,38 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Neue Bestellung erstellen
+ */
+
+export const CreateOrderBody = zod.object({
+  school: zod.string(),
+  grade: zod.string(),
+  childName: zod.string(),
+  email: zod.string().email(),
+  pickupDate: zod.date(),
+  quantity: zod.number().min(1),
+  totalPrice: zod.number(),
+});
+
+/**
+ * @summary Alle Bestellungen abrufen
+ */
+export const ListOrdersQueryParams = zod.object({
+  school: zod.coerce.string().optional().describe("Nach Schule filtern"),
+  pickupDate: zod.date().optional().describe("Nach Abholtag filtern"),
+});
+
+export const ListOrdersResponseItem = zod.object({
+  id: zod.number(),
+  school: zod.string(),
+  grade: zod.string(),
+  childName: zod.string(),
+  email: zod.string(),
+  pickupDate: zod.date(),
+  quantity: zod.number(),
+  totalPrice: zod.string(),
+  createdAt: zod.date(),
+});
+export const ListOrdersResponse = zod.array(ListOrdersResponseItem);
